@@ -9,6 +9,7 @@ from app.application.services.source_retriever import FakeSourceRetriever
 from app.application.services.answer_generator import AnswerGenerator
 from app.infrastruture.retrieval.tavily_retrival_service import TavilySourceRetriever
 from app.infrastruture.llm.llm_service import OllamaLLMService
+from app.infrastruture.llm.llm_service import OnlineLlmService
 
 
 
@@ -21,7 +22,7 @@ def test_process_research_query():
         research_type="technical"
     )
 
-    llm_service=OllamaLLMService()
+    llm_service=OnlineLlmService()
     
     source_retriever = TavilySourceRetriever()
 
@@ -36,9 +37,9 @@ def test_process_research_query():
     result = use_case.execute(query)
     
 
-    print("ANSWER IS : \n",result.answer)
+    print("ANSWER IS : \n\n",result.answer)
     print("\n")
-    print("SOURCES ARE : \n",result.sources)
+    print("SOURCES ARE : \n\n",result.sources)
     
     assert isinstance(result, ResearchResult)
     assert len(result.answer) > 0
