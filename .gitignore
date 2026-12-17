@@ -1,26 +1,107 @@
-# Virtual Environment
+
+# ==============================
+# Python Virtual Environments
+# ==============================
+ara/
 .venv/
+venv/
+env/
+ENV/
 
-# Python
+# ==============================
+# Python Cache
+# ==============================
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 
-# Environment
+# ==============================
+# Environment Variables / Secrets
+# ==============================
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
 
-# IDE
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# IDE / Editor
+# ==============================
 .vscode/
 .idea/
+*.swp
+*.swo
 
+# ==============================
 # macOS
+# ==============================
 .DS_Store
+.AppleDouble
+.LSOverride
 
+# ==============================
 # Logs
+# ==============================
 *.log
+logs/
 
-# Testing
-.pytest_cache/
+# ==============================
+# Build / Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
 
-# Coverage
+# ==============================
+# Testing / Coverage
+# ==============================
 .coverage
-htmlcov/.env
+.coverage.*
+htmlcov/
+coverage.xml
+test-results/
+
+# ==============================
+# ML Model Artifacts
+# ==============================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+*.pkl
+*.pickle
+*.joblib
+
+# ==============================
+# RAG / Vector Database Data
+# ==============================
+chroma_db/
+chromadb_data/
+vector_store/
+.faiss/
+*.faiss
+*.index
+
+# ==============================
+# Temporary Files
+# ==============================
+tmp/
+temp/
+.cache/

@@ -1,19 +1,11 @@
-from app.infrastruture.llm.llm_service import OllamaLLMService
+from app.infrastruture.llm.llm_service import OnlineLlmService,OllamaLLMService,GeminiLLMService
 
+def test_online_llm_service():
+    query = "What is RAG?"
 
-def test_ollama_llm_service():  
-    llm_service=OllamaLLMService()
+    llm = GeminiLLMService()
+    response = llm.generate(query)
 
-    prompt="what is rag give in 1 line"
-
-    ans=llm_service.generate(prompt)
-
-    print("\nLLM Answer")
-
-    assert isinstance(ans, str)
-
-    assert len(ans) > 0
-
-
-    
-
+    print("Response from GeminiLLMService:", response)
+    assert isinstance(response, str)
+    assert response.strip()

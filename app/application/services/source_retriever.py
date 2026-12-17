@@ -10,6 +10,8 @@ class SourceRetriever(ABC):
     def retrieve(self,query)->list[Source]:
         pass
 
+
+
 class FakeSourceRetriever(SourceRetriever):
     def retrieve(self,query:ResearchQuery)->list[Source]:
         source1=Source(

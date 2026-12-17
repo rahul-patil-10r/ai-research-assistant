@@ -13,11 +13,7 @@ class RetrievalService(ABC):
 
 class DefaultRetrievalService(RetrievalService):
 
-    def __init__(
-        self,
-        embedder: EmbeddingService,
-        vector_store: VectorStore
-    ):
+    def __init__(self,embedder: EmbeddingService,vector_store: VectorStore):
         self.embedder = embedder
         self.vector_store = vector_store
 

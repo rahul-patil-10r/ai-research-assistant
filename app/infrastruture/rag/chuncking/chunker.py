@@ -16,7 +16,7 @@ class Chunker(Chunker_server):
         splitter=RecursiveCharacterTextSplitter(chunk_size=self.chunk_size,
                                                 chunk_overlap=self.chunk_overlap)
         chunks=splitter.split_text(document.content)
-        num=0
+        
         all_chunks=[
             Chunk(
                 id=f"{document.id}_chunk_{index}",

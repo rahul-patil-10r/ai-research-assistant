@@ -8,6 +8,7 @@ from app.domain.entities.research_query import ResearchQuery
 from app.domain.entities.source import Source, SourceType
 
 
+
 load_dotenv()
 
 

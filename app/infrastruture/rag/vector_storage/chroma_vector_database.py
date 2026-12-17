@@ -32,11 +32,7 @@ class ChromaVectorStore(VectorStore):
             embeddings=embeddings
         )
 
-    def search(
-        self,
-        query_embedding: list[float],
-        top_k: int
-    ) -> list[Chunk]:
+    def search(self,query_embedding: list[float],top_k: int) -> list[Chunk]:
 
         result = self.collection.query(
             query_embeddings=[query_embedding],
