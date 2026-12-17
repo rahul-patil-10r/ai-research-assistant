@@ -31,3 +31,9 @@ chromadb
 
 # Visualization
 matplotlib
+
+# Paper & Feed Parsing
+feedparser
+
+# Web Search & Retrieval
+tavily-python

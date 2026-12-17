@@ -9,12 +9,15 @@ from app.infrastruture.rag.vector_storage.chroma_vector_database import (
 
 
 class RetrieverTool(ResearchTool):
+    """Tool wrapper around DefaultRetrievalService returning retrieved chunks."""
 
-    def __init__(self):
-        self.retriever = DefaultRetrievalService(
-            embedding_service=SentenceTransformerEmbedding(),
+    def __init__(self, retriever: DefaultRetrievalService | None = None):
+        self.retriever = retriever or DefaultRetrievalService(
+            embedder=SentenceTransformerEmbedding(),
             vector_store=ChromaVectorStore(),
         )
 
-    def execute(self, query: str) -> dict:
-        return self.retriever.retrieve(query)
+    def execute(self, query: str, top_k: int = 5) -> dict:
+        """Retrieve top-k matching document chunks for the given query."""
+        chunks = self.retriever.retrieve(query, top_k=top_k)
+        return {"results": [chunk.model_dump() for chunk in chunks]}
