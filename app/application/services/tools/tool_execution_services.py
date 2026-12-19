@@ -1,7 +1,7 @@
 from typing import Any
 
 from app.domain.entities.tool_selection import ToolSelection
-from app.application.services.tool_registry import ToolRegistry
+from app.application.services.tools.tool_registry import ToolRegistry
 
 
 class ToolExecutionService:

@@ -1,4 +1,4 @@
-from app.application.services.indexing_service import DefaultIndexingService
+from app.application.services.rag.indexing_service import DefaultIndexingService
 from app.domain.entities.document import Document
 from app.domain.entities.chunk import Chunk
 

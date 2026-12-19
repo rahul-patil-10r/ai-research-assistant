@@ -1,4 +1,4 @@
-from app.application.services.vector_retrival_service import DefaultRetrievalService
+from app.application.services.rag.vector_retrival_service import DefaultRetrievalService
 from app.domain.entities.chunk import Chunk
 
 

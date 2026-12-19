@@ -27,7 +27,10 @@ tiktoken
 langchain
 langchain-core
 langchain-classic
+langchain-text-splitters
 chromadb
+google-genai
+ollama
 
 # Visualization
 matplotlib

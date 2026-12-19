@@ -1,5 +1,5 @@
 from app.domain.entities.research_query import ResearchQuery
-from app.application.services.research_service import ResearchService
+from app.application.services.research.research_service import ResearchService
 from app.application.orchestrators.research_orchestrator import ResearchOrchestrator
 
 

@@ -1,6 +1,6 @@
-from app.application.services.research_planner import ResearchPlanner
-from app.application.services.query_analyzer_service import QueryAnalyzerService
-from app.application.services.prompt_builder import PromptBuilder
+from app.application.services.planning.research_planner import ResearchPlanner
+from app.application.services.planning.query_analyzer_service import QueryAnalyzerService
+from app.application.services.generation.prompt_builder import PromptBuilder
 from app.infrastruture.llm.llm_service import GeminiLLMService
 
 

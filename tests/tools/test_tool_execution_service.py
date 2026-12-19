@@ -1,8 +1,8 @@
 import pytest
 from unittest.mock import Mock
 
-from app.application.services.tool_execution_services import ToolExecutionService
-from app.application.services.tool_registry import ToolRegistry
+from app.application.services.tools.tool_execution_services import ToolExecutionService
+from app.application.services.tools.tool_registry import ToolRegistry
 from app.domain.entities.tool_selection import ToolCall, ToolSelection
 
 

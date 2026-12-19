@@ -37,17 +37,20 @@ ai-research-assistant/
 ### 2. Application Layer (`app/application/`)
 - **RAG Generation Pipeline** (`orchestrators/research_generation_pipeline.py`):
   - `ResearchGenerationPipeline` orchestrates `ContextBuilder` -> `PromptBuilder` -> `AnswerGenerator`.
-  - `DefaultRetrievalService` (`services/vector_retrival_service.py`) embeds queries and retrieves top-`k` chunks from the vector store.
-  - `DefaultIndexingService` (`services/indexing_service.py`) chunks documents, generates embeddings, and persists them to the vector store.
+  - `DefaultRetrievalService` (`services/rag/vector_retrival_service.py`) embeds queries and retrieves top-`k` chunks from the vector store.
+  - `DefaultIndexingService` (`services/rag/indexing_service.py`) chunks documents, generates embeddings, and persists them to the vector store.
+  - `ContextBuilder` (`services/rag/context_builder.py`) formats retrieved chunks and source metadata into prompt context.
 - **Agentic Planning & Tooling Services**:
-  - `QueryAnalyzerService` (`services/query_analyzer_service.py`) — analyzes a query into a structured `QueryAnalyzer` model.
-  - `ResearchPlanner` (`services/research_planner.py`) — produces a step-by-step `ResearchPlan` from query analysis.
-  - `ToolSelectionService` (`services/tool_selection_service.py`) — maps plan steps to `web_search`, `paper_search`, or `retriever` tool calls.
-- **Prompting & LLM Abstraction**:
-  - `PromptBuilder` (`services/prompt_builder.py`) — builds prompts for grounded RAG answers, query analysis, research planning, and tool selection.
-  - `LLMService` (`services/llm_service.py`) — abstract interface for LLM providers.
-- **Early Research Flow**:
-  - `ProcessResearchQuery`, `DefaultResearchOrchestrator`, `DefaultResearchService`, and `SourceRetriever` / `FakeSourceRetriever`.
+  - `QueryAnalyzerService` (`services/planning/query_analyzer_service.py`) — analyzes a query into a structured `QueryAnalyzer` model.
+  - `ResearchPlanner` (`services/planning/research_planner.py`) — produces a step-by-step `ResearchPlan` from query analysis.
+  - `ToolSelectionService` (`services/tools/tool_selection_service.py`) — maps plan steps to `web_search`, `paper_search`, or `retriever` tool calls.
+  - `ToolRegistry` (`services/tools/tool_registry.py`) & `ToolExecutionService` (`services/tools/tool_execution_services.py`) — register and execute `ResearchTool` instances from a `ToolSelection`.
+- **Generation & LLM Abstraction**:
+  - `PromptBuilder` (`services/generation/prompt_builder.py`) — builds prompts for grounded RAG answers, query analysis, research planning, and tool selection.
+  - `AnswerGenerator` (`services/generation/answer_generator.py`) — generates answers via an `LLMService`.
+  - `LLMService` (`services/generation/llm_service.py`) — abstract interface for LLM providers.
+- **Research Services**:
+  - `ProcessResearchQuery`, `DefaultResearchOrchestrator`, `DefaultResearchService` (`services/research/research_service.py`), and `SourceRetriever` / `FakeSourceRetriever` (`services/research/source_retriever.py`).
 
 ### 3. Infrastructure Layer (`app/infrastruture/`)
 - **Dependency Injection**: `DependencyInjectionContainer` (`dependency_injection.py`) wires the embedding model, ChromaDB store, retrieval service, context/prompt builders, `GeminiLLMService`, and `ResearchGenerationPipeline`.
@@ -98,14 +101,14 @@ python -m app.main
 ### 5. Run unit tests
 Offline unit tests using fakes/mocks:
 ```bash
-pytest tests/chunk_test.py tests/test_indexing_service.py tests/test_retrieval_service.py tests/test_research_generation_pipeline.py
+python -m pytest tests/rag/chunk_test.py tests/rag/test_indexing_service.py tests/rag/test_retrieval_service.py tests/research/test_research_generation_pipeline.py tests/tools/test_tool_registry.py tests/tools/test_tool_execution_service.py
 ```
 
 ---
 
 ## Current Status & Known Gaps
 
-- **Agentic Execution Loop:** `QueryAnalyzerService`, `ResearchPlanner`, and `ToolSelectionService` are implemented, but not yet wired into an end-to-end tool-execution orchestrator.
-- **Tool Wrapper Fixes Pending:** `WebSearchTool` and `RetrieverTool` have import/signature mismatches with `TavilySourceRetriever` and `DefaultRetrievalService`, and `DefaultResearchService` calls `AnswerGenerator.generate(query, sources)` with two arguments instead of one prompt string.
+- **Agentic Execution Loop:** `QueryAnalyzerService`, `ResearchPlanner`, `ToolSelectionService`, `ToolRegistry`, and `ToolExecutionService` are implemented, but not yet wired into an end-to-end orchestrator.
+- **Legacy Research Service:** `DefaultResearchService` calls `AnswerGenerator.generate(query, sources)` with two arguments instead of one prompt string.
 - **Serving Layer:** `app/serving/api/frontend` and `scripts/run_research_assistant.py` are not yet implemented.
 - **Test Isolation:** Several tests in `tests/` call live external APIs or use the shared `./chroma_db` directory instead of mocks/temporary paths.

@@ -1,4 +1,4 @@
-from app.application.services.vector_retrival_service import DefaultRetrievalService
+from app.application.services.rag.vector_retrival_service import DefaultRetrievalService
 from app.infrastruture.rag.embeddings.sentence_embedding_transformer import SentenceTransformerEmbedding
 from app.infrastruture.rag.vector_storage.chroma_vector_database import ChromaVectorStore
 

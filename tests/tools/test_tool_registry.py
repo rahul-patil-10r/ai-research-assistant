@@ -1,4 +1,4 @@
-from app.application.services.tool_registry import ToolRegistry
+from app.application.services.tools.tool_registry import ToolRegistry
 from app.infrastruture.tools.web_search_tool import WebSearchTool
 
 

@@ -1,5 +1,5 @@
 from app.domain.entities.services.interfaces.research_tool import ResearchTool
-from app.application.services.vector_retrival_service import DefaultRetrievalService
+from app.application.services.rag.vector_retrival_service import DefaultRetrievalService
 from app.infrastruture.rag.embeddings.sentence_embedding_transformer import (
     SentenceTransformerEmbedding,
 )

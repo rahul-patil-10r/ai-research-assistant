@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from app.application.services.llm_service import LLMService
+from app.application.services.generation.llm_service import LLMService
 
 
 class AnswerGenerator():

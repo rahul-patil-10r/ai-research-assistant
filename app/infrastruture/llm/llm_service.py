@@ -5,9 +5,9 @@ import os
 import requests
 from google import genai
 from dotenv import load_dotenv
-from app.application.services.llm_service import LLMService
+from app.application.services.generation.llm_service import LLMService
 
-# from app.application.services.answer_generator import AnswerGenerator
+# from app.application.services.generation.answer_generator import AnswerGenerator
 # from app.domain.entities.source import Source,SourceType
 # from app.domain.entities.research_query import ResearchQuery
 

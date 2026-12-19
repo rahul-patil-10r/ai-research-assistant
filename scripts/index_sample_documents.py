@@ -3,7 +3,7 @@ from app.domain.entities.document import Document
 from app.infrastruture.rag.chuncking.chunker import Chunker
 from app.infrastruture.rag.embeddings.sentence_embedding_transformer import SentenceTransformerEmbedding
 from app.infrastruture.rag.vector_storage.chroma_vector_database import ChromaVectorStore
-from app.application.services.indexing_service import DefaultIndexingService
+from app.application.services.rag.indexing_service import DefaultIndexingService
 
 
 def main():

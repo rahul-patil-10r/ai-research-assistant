@@ -13,9 +13,11 @@ def test_paper_search_tool_execute():
 
     print(f"Results: {results}")  # Print the results for debugging
 
-    assert isinstance(results, list)
-    assert len(results) <= max_results
-    for result in results:
+    assert isinstance(results, dict)
+    assert "results" in results
+    assert isinstance(results["results"], list)
+    assert len(results["results"]) <= max_results
+    for result in results["results"]:
         assert isinstance(result, dict)
         assert "title" in result
         assert "authors" in result

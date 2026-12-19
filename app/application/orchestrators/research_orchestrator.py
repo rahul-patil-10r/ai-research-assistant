@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 from app.domain.entities.research_query import ResearchQuery
 from app.domain.entities.research_result import ResearchResult
-from app.application.services.research_service import ResearchService
+from app.application.services.research.research_service import ResearchService
 
 
 class ResearchOrchestrator(ABC):

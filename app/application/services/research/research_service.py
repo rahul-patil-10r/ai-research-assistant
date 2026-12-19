@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 from app.domain.entities.research_query import ResearchQuery
 from app.domain.entities.research_result import ResearchResult
-from app.application.services.source_retriever import SourceRetriever
-from app.application.services.answer_generator import AnswerGenerator
+from app.application.services.research.source_retriever import SourceRetriever
+from app.application.services.generation.answer_generator import AnswerGenerator
 
 
 class ResearchService(ABC):

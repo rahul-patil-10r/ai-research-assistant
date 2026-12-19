@@ -1,5 +1,5 @@
-from app.application.services.query_analyzer_service import QueryAnalyzerService
-from app.application.services.prompt_builder import PromptBuilder
+from app.application.services.planning.query_analyzer_service import QueryAnalyzerService
+from app.application.services.generation.prompt_builder import PromptBuilder
 from app.infrastruture.llm.llm_service import GeminiLLMService
 from app.domain.entities.query_analyzer import QueryAnalyzer
 from pydantic import ValidationError

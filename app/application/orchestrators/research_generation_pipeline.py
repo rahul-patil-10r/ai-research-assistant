@@ -1,6 +1,6 @@
-from app.application.services.prompt_builder import PromptBuilder
-from app.application.services.context_builder import ContextBuilder
-from app.application.services.answer_generator import AnswerGenerator
+from app.application.services.generation.prompt_builder import PromptBuilder
+from app.application.services.rag.context_builder import ContextBuilder
+from app.application.services.generation.answer_generator import AnswerGenerator
 
 
 class ResearchGenerationPipeline:

@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from tavily import TavilyClient
 
-from app.application.services.source_retriever import SourceRetriever
+from app.application.services.research.source_retriever import SourceRetriever
 from app.domain.entities.research_query import ResearchQuery
 from app.domain.entities.source import Source, SourceType
 

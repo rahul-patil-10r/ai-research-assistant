@@ -1,4 +1,4 @@
-from app.application.services.vector_retrival_service import RetrievalService
+from app.application.services.rag.vector_retrival_service import RetrievalService
 
 
 class ContextBuilder:

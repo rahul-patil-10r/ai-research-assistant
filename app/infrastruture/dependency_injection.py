@@ -5,11 +5,11 @@ from app.infrastruture.rag.vector_storage.chroma_vector_database import (
     ChromaVectorStore,
 )
 
-from app.application.services.vector_retrival_service import DefaultRetrievalService
+from app.application.services.rag.vector_retrival_service import DefaultRetrievalService
 
-from app.application.services.context_builder import ContextBuilder
-from app.application.services.prompt_builder import PromptBuilder
-from app.application.services.answer_generator import AnswerGenerator
+from app.application.services.rag.context_builder import ContextBuilder
+from app.application.services.generation.prompt_builder import PromptBuilder
+from app.application.services.generation.answer_generator import AnswerGenerator
 from app.infrastruture.llm.llm_service import GeminiLLMService
 from app.application.orchestrators.research_generation_pipeline import (
     ResearchGenerationPipeline,
